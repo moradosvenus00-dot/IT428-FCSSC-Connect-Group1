@@ -5,11 +5,9 @@
 - **Status:** In Progress / Unverified
 
 ## Evidence
-*(Ilagay dito ang link sa iyong commit at pull request kapag available na)*
-- **Commit:** *[Pending]*
-- **Pull Request:** *[Pending]*
+- **Pull Request:** https://github.com/moradosvenus00-dot/IT428-FCSSC-Connect-Group1/pull/4
 
 ## Testing
-*(Ilagay dito ang mga resulta ng iyong testing)*
+*(Ilagay dito ang mga resulta ng iyong testing kapag may code na)*
 - **Command:** *[Pending]*
 - **Result:** *[Pending]*
