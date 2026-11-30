@@ -67,6 +67,8 @@ const statuses = {
   planned: ["Planned", "success"],
   review: ["For review", "warning"],
   resolved: ["Resolved", "success"],
+  settled: ["Settled", "success"],
+  waived: ["Waived", "neutral"],
   present: ["Present", "success"],
   absent: ["Absent", "error"],
   unmarked: ["Unmarked", "neutral"],

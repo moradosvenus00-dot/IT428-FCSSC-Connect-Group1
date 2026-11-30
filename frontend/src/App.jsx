@@ -9,6 +9,7 @@ import Attendance from './pages/Attendance'
 import Penalties from './pages/Penalties'
 import Announcements from './pages/Announcements'
 import MemberView from './pages/MemberView'
+import MemberPortal from "./pages/MemberPortal";
 
 function SectionRedirect({ to }) {
   const { search, hash } = useLocation()
@@ -23,6 +24,7 @@ const router = createBrowserRouter([{
     { path: 'registration', Component: MembershipRegistration },
     { path: 'members', Component: MemberDirectory },
     { path: 'member-view', Component: MemberView },
+    { path: 'member-portal', Component: MemberPortal }, // <--- IDINAGDAG NATIN ITO
     { path: eventsPath, Component: Activities },
     { path: 'attendance', Component: Attendance },
     { path: 'penalties', Component: Penalties },
