@@ -7,6 +7,7 @@ import {
   events,
   isUpcoming,
   programs,
+  upcomingEvents,
   type CouncilEvent,
   type Member,
   type Penalty,
@@ -46,8 +47,22 @@ function Profile({ member, close }: { member: Member; close: () => void }) {
         </div>
         <Badge status={member.status} />
       </div>
+      
       <section className="detail-section">
-        <h3>Attendance</h3>
+        <h3>Upcoming Activities</h3>
+        <ul className="detail-list">
+          {upcomingEvents.map((event) => (
+            <li key={event.id}>
+              <span>{event.title}</span>
+              <small>{displayDate(event.date)}</small>
+            </li>
+          ))}
+          {upcomingEvents.length === 0 && <p>No upcoming activities.</p>}
+        </ul>
+      </section>
+
+      <section className="detail-section">
+        <h3>Attendance History</h3>
         {records.length ? (
           <ul className="detail-list">
             {records.map(({ event, mark }) => (
@@ -61,9 +76,10 @@ function Profile({ member, close }: { member: Member; close: () => void }) {
             ))}
           </ul>
         ) : (
-          <p className="muted">No attendance recorded.</p>
+          <p>No attendance records.</p>
         )}
       </section>
+
       <section className="detail-section">
         <h3>Penalties</h3>
         {linkedPenalties.length ? (
@@ -79,7 +95,7 @@ function Profile({ member, close }: { member: Member; close: () => void }) {
             ))}
           </ul>
         ) : (
-          <p className="muted">No penalties.</p>
+          <p className="muted">No penalties recorded.</p>
         )}
       </section>
     </Modal>
