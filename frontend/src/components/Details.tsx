@@ -249,7 +249,7 @@ function PenaltyDetail({ record, close }: { record: Penalty; close: () => void }
         eyebrow="Penalty record"
         onClose={close}
         footer={
-          record.status === "review" ? (
+          record.status === "pending" ? (
             <button
               className="button button-primary"
               type="button"

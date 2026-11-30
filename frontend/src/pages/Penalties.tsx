@@ -1,26 +1,24 @@
 import { useFilters } from "../utils/useFilters";
-import { events, avatarTone } from "../data/records";
-import { Avatar, Badge, DetailLink, EmptyState, EventContext, Icon, RecordsTable, SectionHeading, Segmented, Toolbar } from "../components/WorkspaceUI";
+import { events, avatarTone, displayDate } from "../data/records";
+import { Avatar, Badge, DetailLink, EmptyState, Icon, RecordsTable, SectionHeading, Segmented, Toolbar } from "../components/WorkspaceUI";
 import { useWorkspace } from "../data/workspace";
 
 export default function Penalties() {
   const { members, penalties } = useWorkspace();
   const { params, set } = useFilters();
-  const status = params.get("status") === "all" ? "all" : "review";
-  const event = events[0];
-  const unresolved = penalties.filter(
-    (record) => record.eventId === event.id && record.status === "review",
-  ).length;
-  const records = penalties.filter((record) => status === "all" || record.status === "review");
+  
+  const status = params.get("status") || "pending";
+  
+  const records = penalties.filter((record) => 
+    status === "all" ? true : record.status === status
+  );
+
   return (
     <main
       className="frame page-content workspace-page"
       id="main-content"
       aria-labelledby="page-heading"
     >
-      <EventContext event={event}>
-        <p className="context-count">{unresolved} for review</p>
-      </EventContext>
       <section className="operational-section">
         <SectionHeading title="Penalty records" />
         <Toolbar>
@@ -28,8 +26,10 @@ export default function Penalties() {
             label="Penalty status"
             value={status}
             options={[
-              ["review", "For review"],
-              ["all", "All records"],
+              ["pending", "Pending"],
+              ["settled", "Settled"],
+              ["waived", "Waived"],
+              ["all", "All Records"],
             ]}
             onChange={(value) => set("status", value)}
           />
@@ -37,9 +37,11 @@ export default function Penalties() {
         {records.length ? (
           <RecordsTable
             name="Penalty records"
-            columns={["Member", "Event", "Reason", "Status", "Action"]}
+            columns={["Member", "Event", "Date", "Reason", "Status", "Action"]}
             rows={records.map((record) => {
               const member = members.find(({ id }) => id === record.memberId)!;
+              const event = events.find(({ id }) => id === record.eventId);
+              
               return {
                 id: record.id,
                 cells: [
@@ -47,15 +49,16 @@ export default function Penalties() {
                     <Avatar name={member.name} tone={avatarTone(member.id)} />
                     <strong>{member.name}</strong>
                   </div>,
-                  events.find(({ id }) => id === record.eventId)?.title,
+                  event?.title,
+                  event ? displayDate(event.date) : "N/A",
                   record.reason,
                   <Badge key="status" status={record.status} />,
                   <DetailLink key="action"
                     kind="penalty"
                     id={record.id}
-                    label={`${record.status === "review" ? "Review" : "View"} penalty for ${member.name}`}
+                    label={`${record.status === "pending" ? "Review" : "View"} penalty for ${member.name}`}
                   >
-                    {record.status === "review" ? "Review" : "View record"}
+                    {record.status === "pending" ? "Review" : "View record"}
                   </DetailLink>,
                 ],
               };
@@ -66,12 +69,12 @@ export default function Penalties() {
             title="All caught up"
             action={
               <button className="text-link" type="button" onClick={() => set("status", "all")}>
-                All records
+                View all records
                 <Icon name="arrow" size={16} />
               </button>
             }
           >
-            There are no penalties waiting for review.
+            There are no penalties in this category.
           </EmptyState>
         )}
       </section>

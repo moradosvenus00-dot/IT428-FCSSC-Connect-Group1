@@ -87,7 +87,7 @@ export type Penalty = {
   memberId: string;
   eventId: string;
   reason: string;
-  status: "review" | "resolved";
+  status: "pending" | "settled" | "waived";
 };
 export const initialPenalties: Penalty[] = [
   {
@@ -95,7 +95,7 @@ export const initialPenalties: Penalty[] = [
     memberId: "mem-002",
     eventId: "act-001",
     reason: "Unexcused absence",
-    status: "review",
+    status: "pending",
   },
 ];
 

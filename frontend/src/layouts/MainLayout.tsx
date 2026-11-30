@@ -180,6 +180,9 @@ function WorkspaceShell() {
     ),
   );
 
+  // Dito natin iche-check kung nasa member portal
+  const isMemberPortal = pathname === "/member-portal";
+
   useLayoutEffect(() => {
     document.title = `${pageInfo(pathname).title} · FCSSC Connect`;
     if (
@@ -208,20 +211,27 @@ function WorkspaceShell() {
       >
         Skip to content
       </Link>
-      {desktop && <DesktopRail />}
+
+      {/* ITAGO ANG SIDEBAR KUNG NASA MEMBER PORTAL */}
+      {desktop && !isMemberPortal && <DesktopRail />}
+      
       <div className="workspace-main">
-        <WorkspaceHeader menuButton={!desktop && (
-          <button
-            type="button"
-            className="icon-button mobile-menu-button"
-            aria-label="Open menu"
-            aria-haspopup="dialog"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(true)}
-          >
-            <Icon name="menu" />
-          </button>
-        )} />
+        {/* ITAGO ANG HEADER KUNG NASA MEMBER PORTAL */}
+        {!isMemberPortal && (
+          <WorkspaceHeader menuButton={!desktop && (
+            <button
+              type="button"
+              className="icon-button mobile-menu-button"
+              aria-label="Open menu"
+              aria-haspopup="dialog"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(true)}
+            >
+              <Icon name="menu" />
+            </button>
+          )} />
+        )}
+        
         <PageStage location={location} navigationType={navigationType} historyIndex={window.history.state?.idx}>
           <Outlet />
           <footer className="frame workspace-footer">
@@ -232,7 +242,8 @@ function WorkspaceShell() {
           </footer>
         </PageStage>
       </div>
-      {menuOpen && !desktop && (
+      
+      {menuOpen && !desktop && !isMemberPortal && (
         <Modal kind="menu-drawer" title="FCSSC Connect" onClose={closeMenu} footer={<Officer />}>
           <Navigation expanded onNavigate={closeMenu} />
         </Modal>
